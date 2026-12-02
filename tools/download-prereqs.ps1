@@ -68,8 +68,11 @@ $manifest += Save-Download `
     -Url "https://aka.ms/vs/17/release/vc_redist.x64.exe" `
     -FileName "VC_redist.x64.exe"
 
-$usbip = Get-GitHubReleaseAsset -Repo "vadimgrn/usbip-win2" -NamePattern "USBip-*-x64.exe"
-$manifest += Save-Download -Name "usbip-win2 $($usbip.tag)" -Url $usbip.url -FileName "USBip-x64.exe"
+# Keep the signed driver version validated with VIIPER.
+$manifest += Save-Download `
+    -Name "usbip-win2 v.0.9.7.7" `
+    -Url "https://github.com/vadimgrn/usbip-win2/releases/download/v.0.9.7.7/USBip-0.9.7.7-x64.exe" `
+    -FileName "USBip-x64.exe"
 
 $hidHide = Get-GitHubReleaseAsset -Repo "nefarius/HidHide" -NamePattern "HidHide_*_x64.exe"
 $manifest += Save-Download -Name "HidHide $($hidHide.tag)" -Url $hidHide.url -FileName "HidHide-x64.exe"

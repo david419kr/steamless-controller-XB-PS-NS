@@ -51,6 +51,18 @@ add_executable(SteamlessController WIN32
     resources/app.rc
 )
 target_include_directories(SteamlessController PRIVATE resources)
+
+set(STEAMLESS_BUILD "" CACHE STRING "Release build number (YYMMDD); empty uses the build date")
+add_custom_target(SteamlessBuildVersion
+    COMMAND ${CMAKE_COMMAND}
+        "-DSTEAMLESS_BUILD=${STEAMLESS_BUILD}"
+        "-DOUTPUT_FILE=${CMAKE_CURRENT_BINARY_DIR}/generated/BuildVersion.h"
+        -P "${CMAKE_SOURCE_DIR}/tools/write-build-version.cmake"
+    BYPRODUCTS "${CMAKE_CURRENT_BINARY_DIR}/generated/BuildVersion.h"
+    VERBATIM
+)
+add_dependencies(SteamlessController SteamlessBuildVersion)
+target_include_directories(SteamlessController PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(SteamlessController PRIVATE SteamController ws2_32 comctl32 winhttp)
 if (MSVC)
     target_compile_options(SteamlessController PRIVATE /W4 /WX)
